@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Blueprint design tokens.
+   The page is styled like an engineering drawing: paper, ink, rules, and one
+   accent per meaning (blue = the system under discussion, rust = annotation).
+--------------------------------------------------------------------------- */
+@theme {
+  --color-paper: #f6f5f1;
+  --color-paper-2: #ffffff;
+  --color-ink: #14161a;
+  --color-ink-2: #4a5058;
+  --color-ink-3: #6c7178;
+  --color-line: #d5d2c9;
+  --color-line-2: #bebaaf;
+
+  --color-blue: #1d4ed8;
+  --color-blue-soft: #e8edfb;
+  --color-rust: #c2410c;
+  --color-teal: #0f766e;
+  --color-amber: #b45309;
+  --color-highlight: #fde68a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  /* 24px drafting grid, referenced by the page background */
+  --spacing-grid: 24px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: -0.011em;
+    /* the drafting grid */
+    background-image:
+      linear-gradient(to right, rgb(20 22 26 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(20 22 26 / 0.035) 1px, transparent 1px);
+    background-size: var(--spacing-grid) var(--spacing-grid);
+  }
+
+  /* Keyboard focus stays visible everywhere, drawn as a drafting marker. */
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}
+
+/* Tabular figures for anything in a column of numbers. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal scroll affordance for the wide drawings on small screens. */
+@utility pan-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+/* ---------------------------------------------------------------------------
+   Print. The page is a drawing, so it should print like one:
+   flatten the paper texture, drop the interactive chrome, keep the rules.
+--------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+    background-image: none;
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    max-width: none;
+    border: 0;
+    background: #fff;
+  }
+  a::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #4a5058;
+  }
+  a[href^="#"]::after,
+  a[aria-hidden="true"]::after {
+    content: "";
+  }
+  section,
+  .avoid-break {
+    break-inside: avoid;
+  }
+}
