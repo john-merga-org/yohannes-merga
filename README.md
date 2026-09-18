@@ -4,9 +4,13 @@ Portfolio of **Yohannes Merga**, backend-focused full-stack engineer, laid out a
 engineering drawing: title block, two architecture figures, a measured-outcomes table, a build
 log, and a specification table.
 
-Positioning is Node-first. Express and NestJS are stated as the default choice, Python is
-stated as the tool for AI pipelines and workers, and PHP is stated for what it actually was:
-keeping a legacy core working while new services landed.
+Positioning on the `python-go` branch: Python for services (FastAPI, Django, Kafka and Celery
+workers), Go for production tooling (Terraform provisioning CLI, MySQL-to-ClickHouse cold-data
+pipeline, AWS Encryption SDK wrapper with a Vault master key). TypeScript stays visible as the
+product-edge language. `main` carries the earlier Node-first positioning.
+
+All content is generated from the structured interview in the sibling `cv` repo
+(`data/cv_python_go.json`); every number on the page has a stated baseline there.
 
 ## Stack, and why
 
@@ -94,19 +98,10 @@ Coordinates are in the figure's own `viewBox` space (1030 units wide). The rende
 character, so a 9.5px line fits roughly `(boxWidth - 28) / 5.7` characters. If a label runs
 past its box, shorten it or widen the box.
 
-### One thing to check before you publish
+### Runtime badges
 
-The runtime badges reflect what the CVs state. Two are my reading rather than something the CV
-spells out:
-
-- **FIG. 1, `API gateway / BFF` tagged `node`.** The CV says the Mereb platform used "expressjs
-  and async FastAPI-based microservices". Express fronting the platform is the most likely
-  arrangement, but if Express actually owned different services, move the badge.
-- **FIG. 1, `sandbox scheduler` tagged `node`.** The CV describes a "scheduler-backed async
-  service" without naming its runtime.
-
-Everything else, including all of FIG. 2 being Python over a legacy PHP core, comes straight
-from the CV.
+`node`, `py`, `php` and `go` badges reflect what was stated in the interview behind the CV.
+Boxes whose runtime was not stated (the Mereb sandbox scheduler) carry no badge.
 
 ## Accessibility and print
 

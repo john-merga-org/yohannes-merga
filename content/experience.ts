@@ -1,7 +1,7 @@
 /**
- * Build log. Merged from both CV revisions: the prose scope comes from the
- * full-stack CV, the quantified outcomes come from the v1.2 CV, which states
- * how each number was measured.
+ * Build log. Sourced from the structured interview behind the CV
+ * (cv/data/cv_python_go.json). Every number here has a stated baseline;
+ * anything that could not be measured is described, not quantified.
  */
 
 export interface Chip {
@@ -27,147 +27,149 @@ export interface Role {
 
 export const roles: Role[] = [
   {
-    id: "mereb",
-    title: "Lead Software Engineer",
-    scope: "solo backend owner, frontend team lead",
-    company: "Mereb Technologies",
-    when: "2024 – 2025",
-    duration: "17 months",
-    where: "Addis Ababa",
-    summary:
-      "Architected and shipped a production AI-powered ATS end to end. Express.js services " +
-      "front the platform, async FastAPI services and Python workers carry candidate " +
-      "ingestion, AI processing and scoring, and Typesense sits beside PostgreSQL for search. " +
-      "Built the React 18 recruiter console on top, plus the Docker environments, GitHub " +
-      "Actions pipelines and AWS ECS deploys underneath.",
-    outcomes: [
-      { claim: "10× candidate registrations", measure: "daily signups" },
-      { claim: "4× faster recruiter selection", measure: "reduced screening time" },
-      { claim: "50% less initial interview time", measure: "recruiter feedback" },
-      { claim: "80% faster search", measure: "query latency" },
-      { claim: "Provisioning wait eliminated", measure: "near-zero wait to start a challenge" },
-    ],
-    chips: [
-      { label: "Express.js", hot: true },
-      { label: "TypeScript", hot: true },
-      { label: "FastAPI" },
-      { label: "LangChain" },
-      { label: "OpenAI API" },
-      { label: "PostgreSQL" },
-      { label: "Redis" },
-      { label: "Typesense" },
-      { label: "React 18" },
-      { label: "TanStack" },
-      { label: "AWS ECS/ECR" },
-      { label: "Pytest" },
-    ],
-  },
-  {
     id: "real-gaming",
-    title: "Backend Engineer",
+    title: "Software Engineer, Backend",
+    scope: "via Mereb Technologies",
     company: "Real Gaming",
-    when: "2025 – 2026",
-    duration: "11 months",
-    where: "remote, USA",
+    when: "2025 – present",
+    duration: "since Jul 2025",
+    where: "remote, Las Vegas USA",
     summary:
-      "Marketplace, membership, payment and in-game transaction services. Integrated " +
-      "Braintree, Stripe and Hyperwallet behind one payment interface, exposed REST and gRPC " +
-      "so new services could work with a legacy PHP core, and drove RabbitMQ event flows for " +
-      "onboarding, rewards and wagering. Added OpenTelemetry tracing with Prometheus, " +
-      "ClickHouse, HyperDX and ELK behind it.",
+      "Real-money poker under KYC/AML. I own realgaming-store, the membership and in-game " +
+      "purchase service beside the PHP poker core (24k req/day, gRPC to a core doing 4M/day), " +
+      "and the payment stack behind it: Braintree primary, Stripe fallback, Hyperwallet " +
+      "payouts, Plaid bank transfers. In Go I wrote the tooling around the platform: a " +
+      "Terraform provisioning CLI, a MySQL-to-ClickHouse cold-data pipeline, and an AWS " +
+      "Encryption SDK wrapper with a HashiCorp Vault master key for KYC documents, PII and " +
+      "payment tokens. Replaced Datadog with self-hosted ClickHouse and HyperDX.",
     outcomes: [
-      { claim: "30% more active users", measure: "monthly growth metrics" },
-      { claim: "Recurring API outages resolved", measure: "reduced downtime" },
-      { claim: "Faster incident detection", measure: "time to detect in ELK" },
-      { claim: "Low-latency service calls", measure: "request round-trip time over gRPC" },
+      { claim: "0 DB errors in the last 3 months", measure: "15 in 8 months after the pool fix, none since" },
+      { claim: "20+ services observed", measure: "up from 1 on Datadog, under 6 h retention" },
+      { claim: "+17% daily active users", measure: "150 to 175 in 40 days after the store launch" },
+      { claim: "+55% registrations", measure: "9k to 14k in the same 40 days" },
+      { claim: "~$100k/month processed", measure: "~1,000 transactions/day across 4 providers" },
     ],
     chips: [
-      { label: "gRPC", hot: true },
-      { label: "RabbitMQ", hot: true },
-      { label: "FastAPI" },
+      { label: "Go", hot: true },
+      { label: "Terraform", hot: true },
+      { label: "TypeScript / Express" },
+      { label: "gRPC" },
+      { label: "RabbitMQ" },
       { label: "Braintree" },
       { label: "Stripe" },
       { label: "Hyperwallet" },
-      { label: "OpenTelemetry" },
-      { label: "Prometheus" },
-      { label: "ClickHouse" },
-      { label: "legacy PHP core" },
+      { label: "HashiCorp Vault" },
+      { label: "ClickHouse · HyperDX" },
+      { label: "AWS ECS / Fargate" },
+      { label: "MySQL · PostgreSQL" },
+    ],
+  },
+  {
+    id: "mereb",
+    title: "Lead Software Engineer",
+    scope: "led 4 engineers",
+    company: "Mereb Technologies",
+    when: "2024 – 2025",
+    duration: "8 months",
+    where: "Addis Ababa",
+    summary:
+      "Architected an AI-assisted ATS used by 100+ recruiters, 20+ hiring companies and " +
+      "5,000+ candidates. FastAPI and Express microservices, Python workers for a GPT-4 CV " +
+      "extraction pipeline, Typesense beside PostgreSQL for search, and on-demand isolated " +
+      "coding sandboxes on Docker Swarm with prebuilt per-challenge images. Hired, reviewed " +
+      "and mentored the team.",
+    outcomes: [
+      { claim: "Shortlist in 1 week, not 3 to 4", measure: "recruiter time to 4 to 5 interview candidates" },
+      { claim: "Pool <200 to 2,000+", measure: "1,000 completed a live challenge in the first 60 days" },
+      { claim: "Sandbox spin-up 4 min to 30 s", measure: "~10 concurrent on one 64 GB host" },
+      { claim: "Search 350 ms to 50 ms", measure: "PostgreSQL to Typesense, ~5k documents" },
+      { claim: "~90% extraction accuracy", measure: "~250 CVs/day, checked against recruiter review" },
+    ],
+    chips: [
+      { label: "Python", hot: true },
+      { label: "FastAPI", hot: true },
+      { label: "Express" },
+      { label: "OpenAI GPT-4" },
+      { label: "LangChain" },
+      { label: "PostgreSQL" },
+      { label: "Redis" },
+      { label: "Typesense" },
+      { label: "Docker Swarm" },
+      { label: "Next.js" },
+      { label: "GCP · Hetzner" },
     ],
   },
   {
     id: "pro-bit",
-    title: "Backend Engineer",
-    scope: "ERP system modernization",
-    company: "PRO-BIT Programska Oprema d.o.o.",
-    when: "2025",
+    title: "Backend Developer",
+    scope: "contract",
+    company: "PRO-BIT programska oprema d.o.o.",
+    when: "2024",
     duration: "4 months",
     where: "remote, Slovenia",
     summary:
-      "Distributed service layer for an ERP modernization: a centralized service registry, " +
-      "TTL-based heartbeats, automatic deregistration of unhealthy instances, and health plus " +
-      "metadata endpoints feeding operational dashboards.",
+      "Multi-tenant ERP (accounting, inventory, CRM, finance) built as Kafka-based FastAPI " +
+      "microservices. Built the platform service registry: registration and deregistration, " +
+      "TTL heartbeats and health status, capability and instance management, and dependency " +
+      "validation so a tenant can safely enable a service such as inventory or CRM.",
     outcomes: [
-      { claim: "Fewer service discovery failures", measure: "production incidents" },
-      { claim: "Higher availability", measure: "uptime" },
-      { claim: "Real-time health visibility", measure: "status endpoints on dashboards" },
+      { claim: "Service registry delivered", measure: "tenant-facing enablement with dependency checks" },
+      { claim: "Hired on a system-design interview", measure: "multi-tenant data synchronisation" },
     ],
     chips: [
-      { label: "Service registry", hot: true },
-      { label: "Health checks" },
-      { label: "Load balancing" },
+      { label: "Python", hot: true },
+      { label: "FastAPI", hot: true },
+      { label: "Kafka" },
       { label: "Microservices" },
       { label: "Docker" },
-      { label: "CI/CD" },
     ],
   },
   {
     id: "sulala",
     title: "Backend Engineer",
+    scope: "via Mereb Technologies",
     company: "Sulala",
-    when: "2023 – 2024",
-    duration: "8 months",
+    when: "2024",
+    duration: "6 months",
     where: "remote, Kuwait",
     summary:
-      "RESTful services with Celery and Redis background processing. Reworked PostgreSQL " +
-      "schemas, indexes and queries to cut latency, added caching to remove redundant " +
-      "database work, and built the automated test suite that gates CI.",
+      "Early-stage animal management and marketplace app for the Gulf: listings, buyer and " +
+      "seller flows, veterinarian booking and pet groceries. Django/DRF on PostgreSQL and " +
+      "Redis, Celery workers for notifications, email, uploads and heavy queries.",
     outcomes: [
-      { claim: "8% faster API responses", measure: "latency benchmarks" },
-      { claim: "11% faster data retrieval", measure: "query execution time" },
-      { claim: "85% test coverage", measure: "CI coverage reports" },
+      { claim: "85% test coverage", measure: "Pytest, gated in CI" },
+      { claim: "450 users, ~1k req/day", measure: "pre-launch scale, stated as is" },
     ],
     chips: [
-      { label: "Celery", hot: true },
-      { label: "Redis" },
+      { label: "Python", hot: true },
+      { label: "Django / DRF", hot: true },
+      { label: "Celery" },
       { label: "PostgreSQL" },
-      { label: "FastAPI" },
+      { label: "Redis" },
       { label: "Pytest" },
-      { label: "Docker" },
     ],
   },
   {
     id: "siinqee",
     title: "Full-Stack Engineer",
     company: "Siinqee Bank",
-    when: "2023 – 2024",
-    duration: "8 months",
+    when: "2023",
+    duration: "7 months",
     where: "Addis Ababa",
     summary:
-      "Internal full-stack tools and automation for banking operations: React dashboards over " +
-      "backend APIs, messaging bots for operational teams, Ansible and Docker provisioning, " +
-      "and third-party integrations for location verification and branch data.",
+      "Telegram bot and React dashboard for branch technical-issue tracking, used by 500+ " +
+      "branch managers. Gave head-office technicians visibility into issues that previously " +
+      "went untracked. Ansible and Docker for server configuration and deployments.",
     outcomes: [
-      { claim: "3× faster issue resolution", measure: "response time" },
-      { claim: "More consistent infrastructure", measure: "deployment stability" },
-      { claim: "Fewer customer complaints", measure: "support tickets" },
+      { claim: "500+ branch managers on the bot", measure: "adoption across branches" },
+      { claim: "Issues tracked end to end", measure: "previously lost between branch and head office" },
     ],
     chips: [
-      { label: "Node.js", hot: true },
+      { label: "Python", hot: true },
+      { label: "Telegram Bot API" },
       { label: "React" },
       { label: "Ansible", hot: true },
-      { label: "Python" },
       { label: "Docker" },
-      { label: "SQL" },
     ],
   },
   {
@@ -175,16 +177,12 @@ export const roles: Role[] = [
     title: "Junior Full-Stack Developer",
     company: "EagleLion System Technology",
     when: "2022 – 2023",
-    duration: "4 months",
+    duration: "8 months",
     where: "Addis Ababa",
     summary:
-      "Business and financial workflow applications in React and TypeScript, Docker dev and " +
-      "deploy environments, GitHub Actions pipelines, and role-based BI dashboards.",
-    outcomes: [
-      { claim: "More reliable deployments", measure: "release success rate" },
-      { claim: "Better reporting accuracy", measure: "stakeholder BI dashboards" },
-      { claim: "Stronger API quality", measure: "test coverage in CI" },
-    ],
+      "React and TypeScript features, REST APIs and role-based BI dashboards for internal " +
+      "finance workflows. Docker dev environments and GitHub Actions CI.",
+    outcomes: [],
     chips: [
       { label: "TypeScript", hot: true },
       { label: "React" },
@@ -204,13 +202,15 @@ export interface Outcome {
 }
 
 export const measuredOutcomes: Outcome[] = [
-  { metric: "Candidate registrations", value: "10×", measure: "daily signups", where: "Mereb, ATS platform" },
-  { metric: "Recruiter selection speed", value: "4×", measure: "reduced screening time", where: "Mereb, ATS platform" },
-  { metric: "Search performance", value: "+80%", measure: "query latency", where: "Mereb, Typesense + PostgreSQL" },
-  { metric: "Initial interview time", value: "−50%", measure: "recruiter feedback", where: "Mereb, AI pre-screening" },
-  { metric: "Active users", value: "+30%", measure: "monthly growth metrics", where: "Real Gaming, marketplace" },
-  { metric: "API response time", value: "−8%", measure: "latency benchmarks", where: "Sulala, schema and index work" },
-  { metric: "Data retrieval", value: "−11%", measure: "query execution time", where: "Sulala, query tuning" },
-  { metric: "Issue resolution", value: "3×", measure: "response time", where: "Siinqee Bank, internal tooling" },
-  { metric: "Backend test coverage", value: "85%", measure: "CI coverage reports", where: "Sulala, Pytest suite" },
+  { metric: "DB connection errors", value: "15 → 0", measure: "8 months after the pool fix, none in the last 3", where: "Real Gaming, avatar-purchase path" },
+  { metric: "Services observed", value: "1 → 20+", measure: "Datadog replaced by self-hosted ClickHouse + HyperDX", where: "Real Gaming, 9 DBs · 4 game servers · Redis · APIs" },
+  { metric: "Daily active users", value: "+17%", measure: "150 to 175 in 40 days after launch", where: "Real Gaming, store" },
+  { metric: "Registrations", value: "+55%", measure: "9k to 14k in the same 40 days", where: "Real Gaming, store" },
+  { metric: "Payments processed", value: "~$100k / mo", measure: "~1,000 transactions/day, 4 providers", where: "Real Gaming, KYC/AML" },
+  { metric: "Recruiter shortlist time", value: "3–4 wk → 1 wk", measure: "time to 4 to 5 interview candidates", where: "Mereb, ATS" },
+  { metric: "Candidate pool", value: "<200 → 2,000+", measure: "1,000 completed a live challenge in 60 days", where: "Mereb, ATS" },
+  { metric: "Sandbox spin-up", value: "4 min → 30 s", measure: "Docker Swarm, prebuilt per-challenge images", where: "Mereb, coding challenges" },
+  { metric: "Search latency", value: "350 → 50 ms", measure: "PostgreSQL to Typesense, ~5k documents", where: "Mereb, candidate search" },
+  { metric: "CV extraction accuracy", value: "~90%", measure: "~250 CVs/day vs recruiter review", where: "Mereb, GPT-4 pipeline" },
+  { metric: "Backend test coverage", value: "85%", measure: "Pytest, CI reports", where: "Sulala" },
 ];

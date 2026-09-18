@@ -9,11 +9,13 @@ const PAPER = "#F6F5F1";
 const BLUE = "#1D4ED8";
 const RUST = "#C2410C";
 const AMBER = "#B45309";
+const TEAL = "#0F766E";
 
 const RUNTIME: Record<Runtime, { label: string; color: string }> = {
   node: { label: "node", color: BLUE },
   py: { label: "py", color: AMBER },
   php: { label: "php", color: INK_2 },
+  go: { label: "go", color: TEAL },
 };
 
 function RuntimeBadge({ box }: { box: DiagramBox }) {

@@ -1,7 +1,8 @@
 /**
  * Specification table. Ordered by what I lead with, not alphabetically:
- * Node and TypeScript first, Python second, everything else after.
+ * Python first, Go second, TypeScript third, everything else after.
  * Items marked `daily: true` render underlined as the daily drivers.
+ * Every item here was used in production; nothing is listed from study alone.
  */
 
 export interface SpecItem {
@@ -22,66 +23,67 @@ const i = (label: string): SpecItem => ({ label });
 
 export const specRows: SpecRow[] = [
   {
-    category: "Node & TypeScript",
-    items: [d("Node.js"), d("TypeScript"), d("Express.js"), i("NestJS"), i("Prisma"), i("Jest"), i("Vitest")],
-    years: "4+",
-    note: "default choice for new services",
-  },
-  {
     category: "Python",
-    items: [d("FastAPI"), i("Django / DRF"), i("Celery"), i("SQLAlchemy"), i("Pytest")],
-    years: "4+",
-    note: "AI pipelines, workers, data-heavy work",
+    items: [d("FastAPI"), d("Pytest"), i("Django / DRF"), i("Celery"), i("Kafka consumers"), i("async workers")],
+    years: "4",
+    note: "services, workers, AI pipelines",
   },
   {
-    category: "PHP",
-    items: [i("legacy core integration"), i("REST and gRPC facades over PHP")],
+    category: "Go",
+    items: [d("CLI tooling"), i("Terraform wrapper"), i("MySQL → ClickHouse pipeline"), i("AWS Encryption SDK"), i("Vault client")],
     years: "1",
-    note: "kept a legacy core working while new services landed",
+    note: "production tooling at Real Gaming",
+  },
+  {
+    category: "TypeScript & Node",
+    items: [d("Express.js"), d("TypeScript"), i("Next.js"), i("Vitest")],
+    years: "4",
+    note: "product services and the UIs on top",
   },
   {
     category: "API & architecture",
-    items: [d("REST"), d("OpenAPI / Swagger"), i("gRPC"), i("microservices"), i("event-driven"), i("service discovery")],
-    years: "4+",
-  },
-  {
-    category: "AI & LLM",
-    items: [d("LangChain"), i("OpenAI API"), i("embeddings"), i("RAG"), i("document extraction"), i("prompt design")],
-    years: "2",
-  },
-  {
-    category: "Data & search",
-    items: [d("PostgreSQL"), d("Redis"), i("Typesense"), i("MongoDB"), i("MySQL"), i("ClickHouse"), i("OpenSearch")],
-    years: "4+",
-  },
-  {
-    category: "Messaging",
-    items: [d("RabbitMQ"), i("Kafka"), i("Celery"), i("background workers"), i("caching")],
-    years: "3",
-  },
-  {
-    category: "Cloud & DevOps",
-    items: [d("Docker"), d("GitHub Actions"), i("AWS ECS / ECR / EC2 / S3 / CloudFront"), i("Ansible"), i("GCP"), i("Hetzner")],
+    items: [d("REST"), d("OpenAPI"), i("gRPC"), i("microservices"), i("event-driven"), i("multi-tenant")],
     years: "4",
   },
   {
+    category: "Data & search",
+    items: [d("PostgreSQL"), d("Redis"), i("MySQL"), i("ClickHouse"), i("Typesense")],
+    years: "4",
+  },
+  {
+    category: "Messaging",
+    items: [d("RabbitMQ"), i("Kafka"), i("Celery"), i("idempotent consumers")],
+    years: "3",
+  },
+  {
+    category: "Cloud & infra",
+    items: [d("AWS ECS / Fargate"), d("Terraform"), i("ECR · S3 · CloudFront · KMS"), i("Ansible"), i("Docker Swarm"), i("GCP"), i("Hetzner")],
+    years: "4",
+  },
+  {
+    category: "Security",
+    items: [d("HashiCorp Vault"), i("credential rotation"), i("envelope encryption"), i("KYC / AML workflows")],
+    years: "1",
+  },
+  {
     category: "Observability",
-    items: [d("OpenTelemetry"), i("Prometheus"), i("HyperDX"), i("ClickHouse"), i("ELK"), i("distributed tracing")],
-    years: "2",
+    items: [d("ClickHouse + HyperDX"), i("Slack alerting"), i("structured logging"), i("dashboards")],
+    years: "1",
+    note: "self-hosted, replaced Datadog",
   },
   {
     category: "Payments",
-    items: [i("Braintree"), i("Stripe"), i("Hyperwallet"), i("vaulted methods"), i("service-to-service payouts")],
+    items: [d("Braintree"), i("Stripe"), i("Hyperwallet"), i("Plaid"), i("idempotency"), i("reconciliation"), i("chargebacks")],
+    years: "1",
+  },
+  {
+    category: "AI & LLM",
+    items: [d("OpenAI API"), i("LangChain"), i("structured extraction"), i("retry + review queues")],
     years: "1",
   },
   {
     category: "Frontend",
-    items: [d("React 18"), d("Next.js"), i("Zustand"), i("TanStack Query"), i("TanStack Table"), i("Tailwind")],
+    items: [d("React"), i("Next.js"), i("TanStack Query / Table"), i("Zustand"), i("Tailwind")],
     years: "4",
-  },
-  {
-    category: "Also shipped",
-    items: [i("Go"), i("n8n automation"), i("Solidity"), i("ERC-20 / 721"), i("Hardhat"), i("Polygon")],
-    years: "past",
   },
 ];

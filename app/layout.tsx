@@ -24,8 +24,8 @@ const jetbrains = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yohannes-merga.vercel.app";
 const description =
-  "Backend-focused full-stack engineer. Node.js and TypeScript first, Python for AI and " +
-  "data pipelines. Four-plus years shipping production APIs, queues and observability.";
+  "Backend engineer working in Python and Go. Four years shipping production payments, " +
+  "data pipelines and AWS infrastructure for real-money gaming, HR-tech and ERP platforms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: [
     "backend engineer",
-    "Node.js",
-    "TypeScript",
-    "NestJS",
-    "Express.js",
+    "Python developer",
+    "Go developer",
+    "Golang",
     "FastAPI",
     "PostgreSQL",
     "RabbitMQ",
     "gRPC",
+    "Terraform",
     "AWS",
-    "OpenTelemetry",
-    "full-stack engineer",
+    "ClickHouse",
+    "payments engineer",
     "software engineer Addis Ababa",
     "remote backend engineer Ethiopia",
     profile.name,

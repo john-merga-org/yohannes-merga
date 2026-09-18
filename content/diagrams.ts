@@ -2,13 +2,12 @@
  * Architecture drawings, expressed as data so the renderer stays dumb and the
  * content stays editable. Coordinates are in the diagram's own viewBox space.
  *
- * NOTE ON RUNTIME TAGS: each box can carry a runtime badge (node / py / php).
- * These reflect what the CVs state. Where a CV describes a system without
- * naming the runtime for a specific service, the badge is my best reading of
- * it and is marked `assumed` below in a comment. Flip a single field to correct.
+ * NOTE ON RUNTIME TAGS: each box can carry a runtime badge (node / py / php / go).
+ * These reflect what was stated in the structured interview behind the CV.
+ * Boxes whose runtime was not stated carry no badge.
  */
 
-export type Runtime = "node" | "py" | "php";
+export type Runtime = "node" | "py" | "php" | "go";
 
 export interface DiagramZone {
   x: number;
@@ -70,17 +69,17 @@ export interface Diagram {
 /* -------------------------------------------------------------------------
    FIG. 1 · Mereb, AI-powered ATS
    Express.js fronts the platform; FastAPI services and Python workers do
-   candidate ingestion, AI processing and scoring. Both are named in the CV.
-   `sandbox scheduler` runtime is assumed to be Node.
+   candidate ingestion, AI processing and scoring. Sandboxes run on Docker Swarm.
 ------------------------------------------------------------------------- */
 export const atsDiagram: Diagram = {
   id: "fig-ats",
   figure: "FIG. 1",
   title: "AI-powered ATS, service arrangement",
-  context: "Mereb Technologies · 2024 – 2025",
+  context: "Mereb Technologies · Nov 2024 – Jun 2025",
   caption:
     "Request path solid, background pipeline dashed. Express fronts the platform, " +
-    "Python workers carry the AI pipeline, and Redis brokers every async hop.",
+    "FastAPI services and Python workers carry ingestion and the GPT-4 pipeline, and " +
+    "Redis brokers every async hop.",
   width: 1030,
   height: 440,
   zones: [
@@ -129,7 +128,7 @@ export const atsDiagram: Diagram = {
       w: 282,
       h: 60,
       title: "AI pipeline workers",
-      lines: ["LangChain → OpenAI · parse, summarize, extract", "structured output → embeddings → score"],
+      lines: ["GPT-4 · parse, summarize, extract · ~250/day", "structured rows → Postgres · retry + review"],
       runtime: "py",
     },
     {
@@ -138,8 +137,7 @@ export const atsDiagram: Diagram = {
       w: 282,
       h: 52,
       title: "sandbox scheduler",
-      lines: ["pre-provisions isolated IDE environments"],
-      runtime: "node",
+      lines: ["Docker Swarm · prebuilt image per challenge"],
     },
     {
       x: 262,
@@ -173,8 +171,8 @@ export const atsDiagram: Diagram = {
       y: 290,
       w: 156,
       h: 90,
-      title: "Observability",
-      lines: ["OpenTelemetry spans", "Prometheus metrics", "structured JSON logs"],
+      title: "Sandbox host",
+      lines: ["~10 isolated IDEs", "64 GB · role-based access", "cheating detection"],
       muted: true,
     },
   ],
@@ -213,74 +211,95 @@ export const atsDiagram: Diagram = {
       textX: 888,
       textY: 316,
       index: 3,
-      lines: ["every span carries", "candidate_id + trace_id"],
+      lines: ["spin-up cut from", "4 min to 30 s"],
     },
   ],
   legend: { x: 888, y: 356 },
 };
 
 /* -------------------------------------------------------------------------
-   FIG. 2 · Real Gaming, payments and observability over a legacy core
-   The CV names Python/FastAPI services, gRPC, RabbitMQ and a legacy PHP core.
+   FIG. 2 · Real Gaming, store, payments and Go tooling around the poker core
+   Store API is Node/TypeScript. Poker core is PHP, reached over gRPC.
+   The three tooling boxes are Go. All stated in the interview behind the CV.
 ------------------------------------------------------------------------- */
 export const paymentsDiagram: Diagram = {
   id: "fig-payments",
   figure: "FIG. 2",
-  title: "Payments and observability over a legacy core",
-  context: "Real Gaming · 2025 – 2026",
+  title: "Store, payments and Go tooling around a poker core",
+  context: "Real Gaming · Jul 2025 – present",
   caption:
-    "New services never write to the legacy core directly. REST and gRPC facades hold the " +
-    "contract, RabbitMQ carries every side effect, and one provider interface hides three PSPs.",
+    "The store never writes to the poker core directly: gRPC holds the contract. One " +
+    "billing engine drives four payment providers. Go tooling provisions the environment, " +
+    "offloads cold data to ClickHouse and encrypts KYC and payment data with Vault keys.",
   width: 1030,
   height: 452,
   zones: [
     { x: 18, y: 30, w: 168, h: 376, label: "CLIENTS" },
-    { x: 230, y: 30, w: 366, h: 376, label: "SERVICE LAYER" },
-    { x: 640, y: 30, w: 196, h: 376, label: "EXTERNAL / LEGACY" },
+    { x: 230, y: 30, w: 366, h: 196, label: "STORE · SERVICE LAYER" },
+    { x: 230, y: 250, w: 366, h: 156, label: "TOOLING · GO" },
+    { x: 640, y: 30, w: 196, h: 376, label: "CORE / EXTERNAL" },
   ],
   boxes: [
-    { x: 38, y: 58, w: 128, h: 48, title: "Game client", lines: ["in-game purchases"] },
-    { x: 38, y: 122, w: 128, h: 48, title: "Web app", lines: ["marketplace"] },
-    { x: 38, y: 186, w: 128, h: 44, title: "Admin tools", lines: ["ops and support"], muted: true },
+    { x: 38, y: 58, w: 128, h: 48, title: "Game client", lines: ["poker · in-game buys"] },
+    { x: 38, y: 122, w: 128, h: 48, title: "Web store", lines: ["Next.js"] },
+    { x: 38, y: 186, w: 128, h: 44, title: "Admin tools", lines: ["policies · ops"], muted: true },
 
     {
       x: 254,
       y: 52,
       w: 318,
       h: 62,
-      title: "REST + gRPC facade",
-      lines: ["versioned contracts · one shape per consumer"],
-      runtime: "py",
+      title: "realgaming-store API",
+      lines: ["Express · membership · avatars · 24k req/day"],
+      runtime: "node",
       emphasis: true,
     },
-    { x: 254, y: 130, w: 152, h: 56, title: "marketplace", lines: ["listings · orders"], runtime: "py" },
-    { x: 420, y: 130, w: 152, h: 56, title: "membership", lines: ["tiers · rewards"], runtime: "py" },
-    { x: 254, y: 202, w: 152, h: 56, title: "wagering", lines: ["in-game transactions"], runtime: "py" },
+    {
+      x: 254,
+      y: 130,
+      w: 152,
+      h: 56,
+      title: "billing",
+      lines: ["cron → gRPC · scoring", "cooldowns · caps"],
+      runtime: "node",
+    },
     {
       x: 420,
-      y: 202,
+      y: 130,
       w: 152,
       h: 56,
       title: "payments",
-      lines: ["one provider interface"],
-      runtime: "py",
+      lines: ["idempotent · webhooks", "reconcile · refunds"],
+      runtime: "node",
+    },
+    { x: 254, y: 196, w: 318, h: 24, title: "RabbitMQ · Redis · events, cache", muted: true },
+
+    {
+      x: 254,
+      y: 268,
+      w: 152,
+      h: 58,
+      title: "provisioner",
+      lines: ["Terraform wrapper", "whole env up / down"],
+      runtime: "go",
+    },
+    {
+      x: 420,
+      y: 268,
+      w: 152,
+      h: 58,
+      title: "cold pipeline",
+      lines: ["MySQL → ClickHouse", "reporting · WIP"],
+      runtime: "go",
     },
     {
       x: 254,
-      y: 274,
+      y: 340,
       w: 318,
-      h: 30,
-      title: "RabbitMQ · topic exchange · durable queues",
-      muted: true,
-    },
-    {
-      x: 254,
-      y: 320,
-      w: 318,
-      h: 62,
-      title: "event consumers",
-      lines: ["onboarding · rewards · wagering payouts", "retries with backoff"],
-      runtime: "py",
+      h: 56,
+      title: "encryption wrapper",
+      lines: ["AWS Encryption SDK + Vault master key · open source", "KYC docs · PII · payment tokens"],
+      runtime: "go",
     },
 
     {
@@ -288,28 +307,29 @@ export const paymentsDiagram: Diagram = {
       y: 58,
       w: 156,
       h: 62,
-      title: "legacy core",
-      lines: ["existing product surface", "reached via facade only"],
+      title: "poker core",
+      lines: ["gRPC · 4M req/day", "reached via contract only"],
       runtime: "php",
     },
-    { x: 660, y: 136, w: 156, h: 32, title: "Braintree", muted: true },
-    { x: 660, y: 178, w: 156, h: 32, title: "Stripe", muted: true },
-    { x: 660, y: 220, w: 156, h: 32, title: "Hyperwallet", muted: true },
+    { x: 660, y: 134, w: 156, h: 26, title: "Braintree · primary", muted: true },
+    { x: 660, y: 166, w: 156, h: 26, title: "Stripe · fallback", muted: true },
+    { x: 660, y: 198, w: 156, h: 26, title: "Hyperwallet · payouts", muted: true },
+    { x: 660, y: 230, w: 156, h: 26, title: "Plaid · bank transfers", muted: true },
     {
       x: 660,
-      y: 264,
+      y: 270,
       w: 156,
       h: 48,
-      title: "PostgreSQL",
-      lines: ["pooled, tuned access"],
+      title: "MySQL · PostgreSQL",
+      lines: ["pooled · 4 s query cap"],
     },
     {
       x: 660,
-      y: 324,
+      y: 332,
       w: 156,
-      h: 74,
-      title: "Observability",
-      lines: ["OTel → Prometheus", "ClickHouse · HyperDX", "ELK logs"],
+      h: 66,
+      title: "Vault · ClickHouse",
+      lines: ["secrets · rotation", "HyperDX · Slack alerts"],
       muted: true,
     },
   ],
@@ -319,15 +339,15 @@ export const paymentsDiagram: Diagram = {
     { d: "M166 208 H218 V108 H254", kind: "sync", accent: true },
     { d: "M330 114 V130", kind: "sync" },
     { d: "M496 114 V130", kind: "sync" },
-    { d: "M330 186 V202", kind: "sync" },
-    { d: "M496 186 V202", kind: "sync" },
     { d: "M572 89 H660", kind: "sync" },
-    { d: "M572 230 H620 V152 H660", kind: "sync" },
-    { d: "M572 230 H620 V194 H660", kind: "sync" },
-    { d: "M572 230 H620 V236 H660", kind: "sync" },
-    { d: "M413 258 V274", kind: "async" },
-    { d: "M413 304 V320", kind: "async" },
-    { d: "M572 352 H660", kind: "async" },
+    { d: "M406 158 H420", kind: "sync" },
+    { d: "M572 158 H620 V147 H660", kind: "sync" },
+    { d: "M620 158 V179 H660", kind: "sync" },
+    { d: "M620 179 V211 H660", kind: "sync" },
+    { d: "M620 211 V243 H660", kind: "sync" },
+    { d: "M413 186 V196", kind: "async" },
+    { d: "M572 297 H660", kind: "async" },
+    { d: "M572 368 H660", kind: "async" },
   ],
   notes: [
     {
@@ -336,23 +356,23 @@ export const paymentsDiagram: Diagram = {
       textX: 878,
       textY: 85,
       index: 1,
-      lines: ["gRPC keeps latency", "low across the boundary"],
+      lines: ["billing caps vaulted", "methods per attempt"],
     },
     {
       fromX: 818,
-      fromY: 288,
+      fromY: 294,
       textX: 878,
-      textY: 284,
+      textY: 290,
       index: 2,
-      lines: ["pool exhaustion", "traced, pooling retuned"],
+      lines: ["pool exhaustion fixed:", "0 errors, last 3 months"],
     },
     {
       fromX: 818,
-      fromY: 360,
+      fromY: 365,
       textX: 878,
-      textY: 356,
+      textY: 361,
       index: 3,
-      lines: ["payout events are", "idempotent on retry"],
+      lines: ["Datadog replaced:", "1 → 20+ services"],
     },
   ],
   legend: { x: 878, y: 392 },
