@@ -7,36 +7,53 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SpecTable } from "@/components/SpecTable";
 import { TitleBlock } from "@/components/TitleBlock";
 import { atsDiagram, paymentsDiagram } from "@/content/diagrams";
-import { profile } from "@/content/profile";
+import { knowsAbout, profile, summary } from "@/content/profile";
 
 /**
  * One static page. Nothing here needs client-side JavaScript, so none ships.
  */
 export default function Page() {
-  const personJsonLd = {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yohannes-merga.vercel.app";
+  const personId = `${siteUrl}/#person`;
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
-    email: `mailto:${profile.email}`,
-    url: profile.github,
-    sameAs: [profile.github, profile.linkedin],
-    address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
-    knowsAbout: [
-      "Node.js",
-      "TypeScript",
-      "Express.js",
-      "NestJS",
-      "FastAPI",
-      "PostgreSQL",
-      "Redis",
-      "RabbitMQ",
-      "gRPC",
-      "AWS",
-      "OpenTelemetry",
-      "distributed systems",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: profile.name,
+        alternateName: profile.alternateNames,
+        givenName: "Yohannes",
+        familyName: "Merga",
+        jobTitle: profile.role,
+        description: summary,
+        email: `mailto:${profile.email}`,
+        url: siteUrl,
+        image: `${siteUrl}/opengraph-image`,
+        sameAs: [profile.github, profile.linkedin],
+        address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
+        knowsAbout: knowsAbout,
+        knowsLanguage: ["en", "am"],
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Addis Ababa University" },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: `${profile.name} · portfolio`,
+        author: { "@id": personId },
+        inLanguage: "en",
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profilepage`,
+        url: siteUrl,
+        name: `${profile.name} · ${profile.role}`,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        mainEntity: { "@id": personId },
+        dateModified: new Date().toISOString().slice(0, 10),
+      },
     ],
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Addis Ababa University" },
   };
 
   return (
@@ -102,7 +119,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         // Static, build-time constant. No user input reaches this string.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
     </>
   );
