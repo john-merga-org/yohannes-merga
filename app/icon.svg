@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#f6f5f1"/>
+  <path d="M8 8h48v48H8z" fill="none" stroke="#14161a" stroke-width="2"/>
+  <path d="M8 20h48M20 8v48" stroke="#d5d2c9" stroke-width="1"/>
+  <text x="38" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#1d4ed8" text-anchor="middle">YM</text>
+</svg>

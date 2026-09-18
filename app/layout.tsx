@@ -50,7 +50,10 @@ export const metadata: Metadata = {
     "AWS",
     "OpenTelemetry",
     "full-stack engineer",
+    "software engineer Addis Ababa",
+    "remote backend engineer Ethiopia",
     profile.name,
+    ...profile.alternateNames,
   ],
   openGraph: {
     type: "profile",
@@ -66,7 +69,16 @@ export const metadata: Metadata = {
     description,
   },
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  category: "technology",
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION after adding the property in Search Console.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {

@@ -5,6 +5,8 @@
 
 export const profile = {
   name: "Yohannes Merga",
+  /** Other spellings people search for. Used in structured data and metadata only. */
+  alternateNames: ["John Merga", "johnmerga"] as string[],
   role: "Backend-focused full-stack engineer",
   /** Ordered by what I reach for first. Node leads, Python follows. */
   stackLine: "Node.js · TypeScript · NestJS · PostgreSQL · AWS",
@@ -82,4 +84,20 @@ export const education: EducationEntry[] = [
     when: "2021 – 2022",
     note: "12-month intensive, backend specialisation",
   },
+];
+
+/** Feeds schema.org `knowsAbout`. Keep it to things with production evidence. */
+export const knowsAbout: string[] = [
+  "Node.js",
+  "TypeScript",
+  "Express.js",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Redis",
+  "RabbitMQ",
+  "gRPC",
+  "AWS",
+  "payments integration",
+  "distributed systems",
 ];
