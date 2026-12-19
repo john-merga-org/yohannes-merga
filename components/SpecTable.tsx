@@ -1,8 +1,8 @@
 import { specRows } from "@/content/skills";
 
 /**
- * Specification table. Ordering is deliberate: Node and TypeScript lead,
- * Python follows, PHP is stated for what it actually was (legacy integration).
+ * Specification table. Ordering is deliberate: TypeScript and Node lead,
+ * then front end and auth; Python and Go follow as supporting tools.
  * Underlined items are the daily drivers.
  */
 export function SpecTable() {

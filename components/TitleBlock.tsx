@@ -8,7 +8,7 @@ export function TitleBlock() {
   const fields = [
     { key: "Drawn by", value: "Y. Merga" },
     { key: "Revision", value: `${profile.revision} · ${profile.revisionDate}` },
-    { key: "Scale", value: "4 yrs : 1 page" },
+    { key: "Scale", value: "~5 yrs : 1 page" },
     { key: "Status", value: profile.status, accent: true },
   ];
 

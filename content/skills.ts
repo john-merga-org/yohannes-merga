@@ -1,6 +1,6 @@
 /**
  * Specification table. Ordered by what I lead with, not alphabetically:
- * Python first, Go second, TypeScript third, everything else after.
+ * TypeScript and Node first, front end second, auth third, everything else after.
  * Items marked `daily: true` render underlined as the daily drivers.
  * Every item here was used in production; nothing is listed from study alone.
  */
@@ -23,26 +23,26 @@ const i = (label: string): SpecItem => ({ label });
 
 export const specRows: SpecRow[] = [
   {
-    category: "Python",
-    items: [d("FastAPI"), d("Pytest"), i("Django / DRF"), i("Celery"), i("Kafka consumers"), i("async workers")],
-    years: "4",
-    note: "services, workers, AI pipelines",
-  },
-  {
-    category: "Go",
-    items: [d("CLI tooling"), i("Terraform wrapper"), i("MySQL → ClickHouse pipeline"), i("AWS Encryption SDK"), i("Vault client")],
-    years: "1",
-    note: "production tooling at Real Gaming",
-  },
-  {
     category: "TypeScript & Node",
-    items: [d("Express.js"), d("TypeScript"), i("Next.js"), i("Vitest")],
+    items: [d("TypeScript"), d("Node.js"), d("Express.js"), i("NestJS · one project"), i("OpenAPI"), i("Vitest")],
+    years: "4+",
+    note: "default for product services",
+  },
+  {
+    category: "Frontend",
+    items: [d("Next.js"), d("React"), i("TanStack Query / Table"), i("Zustand"), i("Tailwind"), i("Angular · personal projects")],
     years: "4",
-    note: "product services and the UIs on top",
+    note: "Next.js is my first choice",
+  },
+  {
+    category: "Auth & security",
+    items: [d("JWT"), d("session auth"), d("RBAC with permission groups"), i("service-to-service API keys"), i("HashiCorp Vault"), i("envelope encryption")],
+    years: "1+",
+    note: "designed and self-hosted at Real Gaming",
   },
   {
     category: "API & architecture",
-    items: [d("REST"), d("OpenAPI"), i("gRPC"), i("microservices"), i("event-driven"), i("multi-tenant")],
+    items: [d("REST"), d("microservices"), i("gRPC"), i("event-driven"), i("multi-tenant"), i("service registry")],
     years: "4",
   },
   {
@@ -56,14 +56,15 @@ export const specRows: SpecRow[] = [
     years: "3",
   },
   {
-    category: "Cloud & infra",
-    items: [d("AWS ECS / Fargate"), d("Terraform"), i("ECR · S3 · CloudFront · KMS"), i("Ansible"), i("Docker Swarm"), i("GCP"), i("Hetzner")],
+    category: "CI/CD & cloud",
+    items: [d("GitHub Actions"), d("Docker"), d("AWS ECS / Fargate"), i("ECR · S3 · CloudFront · KMS"), i("Terraform"), i("Envoy"), i("Ansible"), i("Docker Swarm"), i("GCP"), i("Hetzner")],
     years: "4",
+    note: "pipelines on nearly every project",
   },
   {
-    category: "Security",
-    items: [d("HashiCorp Vault"), i("credential rotation"), i("envelope encryption"), i("KYC / AML workflows")],
-    years: "1",
+    category: "Testing",
+    items: [d("Vitest"), i("Pytest"), i("coverage gates in CI")],
+    years: "4",
   },
   {
     category: "Observability",
@@ -73,17 +74,24 @@ export const specRows: SpecRow[] = [
   },
   {
     category: "Payments",
-    items: [d("Braintree"), i("Stripe"), i("Hyperwallet"), i("Plaid"), i("idempotency"), i("reconciliation"), i("chargebacks")],
+    items: [d("Braintree"), i("Stripe"), i("Hyperwallet"), i("Plaid"), i("automatic top-up billing"), i("webhooks")],
     years: "1",
   },
   {
-    category: "AI & LLM",
-    items: [d("OpenAI API"), i("LangChain"), i("structured extraction"), i("retry + review queues")],
-    years: "1",
-  },
-  {
-    category: "Frontend",
-    items: [d("React"), i("Next.js"), i("TanStack Query / Table"), i("Zustand"), i("Tailwind")],
+    category: "Python",
+    items: [i("FastAPI"), i("Django / DRF"), i("Celery"), i("Kafka consumers")],
     years: "4",
+    note: "services, workers, AI pipelines",
+  },
+  {
+    category: "Go",
+    items: [i("Envoy xDS control plane"), i("CLI tooling"), i("Terraform wrapper"), i("AWS Encryption SDK wrapper"), i("Vault client")],
+    years: "1",
+    note: "production tooling at Real Gaming",
+  },
+  {
+    category: "AI & automation",
+    items: [i("OpenAI API"), i("LangChain"), i("Vapi voice interviews"), i("structured extraction"), i("n8n")],
+    years: "1",
   },
 ];

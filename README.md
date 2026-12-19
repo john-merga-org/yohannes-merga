@@ -4,13 +4,14 @@ Portfolio of **Yohannes Merga**, backend-focused full-stack engineer, laid out a
 engineering drawing: title block, two architecture figures, a measured-outcomes table, a build
 log, and a specification table.
 
-Positioning on the `python-go` branch: Python for services (FastAPI, Django, Kafka and Celery
-workers), Go for production tooling (Terraform provisioning CLI, MySQL-to-ClickHouse cold-data
-pipeline, AWS Encryption SDK wrapper with a Vault master key). TypeScript stays visible as the
-product-edge language. `main` carries the earlier Node-first positioning.
+Positioning on the `typescript-fullstack` branch: TypeScript on both sides (Express
+microservices, Next.js and React front ends), with auth and security work up front (JWT,
+sessions, RBAC, HashiCorp Vault). Python and Go appear as supporting tools. The `python-go`
+branch carries the Python and Go backend positioning; `main` carries the earlier Node-first one.
 
-All content is generated from the structured interview in the sibling `cv` repo
-(`data/cv_python_go.json`); every number on the page has a stated baseline there.
+All content comes from the experience record in the sibling `cv` folder
+(`data/experience.json`); every number on the page has a stated baseline there. The CV PDF is
+rendered from `cv-fullstack-typescript.html` in the same folder with headless Chrome.
 
 ## Stack, and why
 
@@ -79,8 +80,8 @@ No copy is hardcoded in components. Everything lives in `content/`:
 | File | Holds |
 |---|---|
 | `content/profile.ts` | Name, role, the stack line under the title, the highlighted lede, summary paragraph, the facts panel, education, contact links, sheet and revision numbers. |
-| `content/experience.ts` | The six roles in the build log, each with its summary, outcomes and technology chips. Also `measuredOutcomes`, which drives TAB. 1. |
-| `content/skills.ts` | The specification table. Row order is the message, so it is deliberate: Node first. Wrap an item in `d("...")` to underline it as a daily driver. |
+| `content/experience.ts` | The roles in the build log, each with its summary, outcomes and technology chips. Also `measuredOutcomes`, which drives TAB. 1. |
+| `content/skills.ts` | The specification table. Row order is the message, so it is deliberate: TypeScript and Node first. Wrap an item in `d("...")` to underline it as a daily driver. |
 | `content/diagrams.ts` | Both architecture figures, as data. Boxes, zones, flows, annotations and the legend. |
 
 ### Editing a diagram
@@ -120,5 +121,5 @@ app/          layout (fonts, metadata, JSON-LD), page, globals.css, robots, site
 components/   TitleBlock, Hero, SectionHead, ArchDiagram, OutcomeTable, BuildLog,
               SpecTable, SiteFooter, Icons
 content/      profile, experience, skills, diagrams
-public/cv/    yohannes-merga-cv.pdf, served by the download button
+public/cv/    yohannes-merga-fullstack-typescript.pdf, served by the download button
 ```

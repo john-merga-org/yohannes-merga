@@ -225,12 +225,13 @@ export const atsDiagram: Diagram = {
 export const paymentsDiagram: Diagram = {
   id: "fig-payments",
   figure: "FIG. 2",
-  title: "Store, payments and Go tooling around a poker core",
+  title: "TypeScript store, payments and auth around a poker core",
   context: "Real Gaming · Jul 2025 – present",
   caption:
-    "The store never writes to the poker core directly: gRPC holds the contract. One " +
-    "billing engine drives four payment providers. Go tooling provisions the environment, " +
-    "offloads cold data to ClickHouse and encrypts KYC and payment data with Vault keys.",
+    "The Express store never writes to the poker core directly: gRPC holds the contract. " +
+    "Automatic top-up billing charges through Braintree, with Stripe as fallback. Every service takes its secrets and " +
+    "its service-to-service API key from Vault; Go tooling provisions the environment and " +
+    "encrypts KYC and payment data with Vault keys.",
   width: 1030,
   height: 452,
   zones: [
@@ -242,7 +243,7 @@ export const paymentsDiagram: Diagram = {
   boxes: [
     { x: 38, y: 58, w: 128, h: 48, title: "Game client", lines: ["poker · in-game buys"] },
     { x: 38, y: 122, w: 128, h: 48, title: "Web store", lines: ["Next.js"] },
-    { x: 38, y: 186, w: 128, h: 44, title: "Admin tools", lines: ["policies · ops"], muted: true },
+    { x: 38, y: 186, w: 128, h: 44, title: "Admin tools", lines: ["RBAC · roles · ops"], muted: true },
 
     {
       x: 254,
@@ -250,7 +251,7 @@ export const paymentsDiagram: Diagram = {
       w: 318,
       h: 62,
       title: "realgaming-store API",
-      lines: ["Express · membership · avatars · 24k req/day"],
+      lines: ["Express · TS · JWT + sessions · 24k req/day"],
       runtime: "node",
       emphasis: true,
     },
@@ -311,7 +312,7 @@ export const paymentsDiagram: Diagram = {
       lines: ["gRPC · 4M req/day", "reached via contract only"],
       runtime: "php",
     },
-    { x: 660, y: 134, w: 156, h: 26, title: "Braintree · primary", muted: true },
+    { x: 660, y: 134, w: 156, h: 26, title: "Braintree · deposits", muted: true },
     { x: 660, y: 166, w: 156, h: 26, title: "Stripe · fallback", muted: true },
     { x: 660, y: 198, w: 156, h: 26, title: "Hyperwallet · payouts", muted: true },
     { x: 660, y: 230, w: 156, h: 26, title: "Plaid · bank transfers", muted: true },
@@ -329,7 +330,7 @@ export const paymentsDiagram: Diagram = {
       w: 156,
       h: 66,
       title: "Vault · ClickHouse",
-      lines: ["secrets · rotation", "HyperDX · Slack alerts"],
+      lines: ["secrets · service keys", "HyperDX · Slack alerts"],
       muted: true,
     },
   ],
