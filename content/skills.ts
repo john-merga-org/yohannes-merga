@@ -57,7 +57,7 @@ export const specRows: SpecRow[] = [
   },
   {
     category: "CI/CD & cloud",
-    items: [d("GitHub Actions"), d("Docker"), d("AWS ECS / Fargate"), i("ECR · S3 · CloudFront · KMS"), i("Terraform"), i("Envoy"), i("Ansible"), i("Docker Swarm"), i("GCP"), i("Hetzner")],
+    items: [d("GitHub Actions"), d("Docker"), d("AWS ECS / Fargate"), d("Terraform"), i("VPC networking"), i("EC2 · ECR · S3 · CloudFront · KMS"), i("Envoy"), i("Ansible"), i("Docker Swarm"), i("GCP"), i("Hetzner")],
     years: "4",
     note: "pipelines on nearly every project",
   },

@@ -48,10 +48,12 @@ export const roles: Role[] = [
       "credentials, so every service loads its config and its service-to-service API key " +
       "through its own Vault role. In Go I built an xDS control plane for the Envoy proxies " +
       "that balance the game servers, so a release shifts traffic to the new version or rolls " +
-      "back without an Envoy restart, plus a Terraform provisioning CLI and an open-source AWS " +
-      "Encryption SDK wrapper with a Vault master key.",
+      "back without an Envoy restart. I also own the AWS infrastructure as code: a Go CLI over " +
+      "Terraform stands up the whole environment (VPC, ECS, ECR, EC2) in any region, which the " +
+      "team uses for production-like feature environments.",
     outcomes: [
       { claim: "0 DB errors in the last 3 months", measure: "15 in 8 months after the pool fix, none since" },
+      { claim: "Whole environment in any region", measure: "one command, Go CLI over Terraform" },
       { claim: "Deploys without Envoy restarts", measure: "live route updates and rollback through xDS" },
       { claim: "20+ services observed", measure: "up from 1 on Datadog, under 6 h retention" },
       { claim: "+17% daily active users", measure: "150 to 175 in 40 days after the store launch" },
